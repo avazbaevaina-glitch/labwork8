@@ -24,7 +24,7 @@ public class Simulation {
             cars.add(new Car(number));
         }
     }
-    public void run(){ // Запускает симуляцию на 30 дней с шагом 5 минут
+    public void run(){ 
         LocalDateTime time = LocalDateTime.of(2026,1,1,0,0);
         LocalDateTime end = time.plusDays(Days);
 
@@ -48,13 +48,13 @@ public class Simulation {
         }
     }
 
-    private void park(Car car , LocalDateTime time){  // Ставит машину на парковку, занимает место и пишет в журнал
+    private void park(Car car , LocalDateTime time){  
         car.park(time);
         busyPlaces++;
         log.add(new LogeEntry(car.getNumber(),time,"Въузд"));
     }
 
-    private void leave(Car car ,LocalDateTime time){  // Выпускает машину: сохраняет стоянку, пишет в журнал, освобождает место
+    private void leave(Car car ,LocalDateTime time){  
         visits.add(new Visit(car.getNumber(),car.getEntryTime(), time));
         log.add(new LogeEntry(car.getNumber(),time,"Выезд"));
         car.liave();
