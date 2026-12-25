@@ -15,5 +15,8 @@ public class Main {
         String number = simulation.getVisits().get(0).number();
         System.out.println("Дни машины " + number + ": "
                 + queries.daysByNumber(number));
+
+        Menu menu = new Menu(simulation.getVisits());
+        menu.run();
     }
 }
